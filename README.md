@@ -91,6 +91,6 @@ Done: one-tap fingerprint scan, the 2040 briefing (ending on the 10 skills, whic
 
 ## Partner school visits
 
-Add `?school=<key>` to the address to brand a visit for a school, for example `/?school=vairams`. The rocket projects the school's logo as a hologram after the door opens, then the logo folds onto the hull as a painted crest, and the closing screen shows it beside the SKAI Space logo. Without the parameter the site shows `DEFAULT_SCHOOL` from `src/config.js` (currently Vairams); `/?school=none` is unbranded.
+Add `?school=<key>` to the address to brand a visit for a school, for example `/?school=vairams`. The rocket projects the school's logo as a hologram after the door opens, then the logo folds onto the hull as a painted crest, a small logo tab stays in the top left corner on every screen from loading to the end, and the closing screen shows it beside the SKAI Space logo. Without the parameter the site shows `DEFAULT_SCHOOL` from `src/config.js` (currently Vairams); `/?school=none` is unbranded.
 
 To add a school: put `logo.webp` (transparent), `halo.webp` (pale outline, padded 8%) and, if parts of the logo move, `base.webp` + `bird1.webp`… in `public/schools/<key>/`, then add an entry to `SCHOOLS` in `src/config.js`. For a logo without moving parts set `birds: []`. `tour.schoolHold` sets how long the rocket waits while the hologram plays.

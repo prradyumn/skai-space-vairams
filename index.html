@@ -15,6 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- fonts are self-hosted (public/fonts, OFL), so the page makes no third-party requests -->
+<link rel="preload" href="schools/vairams/logo.webp" as="image" type="image/webp">
 <link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!--
@@ -333,6 +334,20 @@ body.closing #sound{opacity:0;pointer-events:none}
 .ho-light{background:linear-gradient(#d9f7ff,#4fcdec)}
 .ho-lines{background:repeating-linear-gradient(rgba(215,245,255,.9) 0 1px,transparent 1px 4px)}
 .ho-scan{position:absolute;left:-12%;right:-12%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#dff8ff 20% 80%,transparent);box-shadow:0 0 18px 4px rgba(23,189,224,.65);opacity:0}
+
+/* ---------- school logo, top left on every screen (above everything, the loading screen included) ---------- */
+body.school{--tabH:78px;--tabP:9px;--tabL:calc(clamp(14px,2.4vw,34px) + var(--sal))}
+#schoolTab{position:fixed;z-index:310;left:var(--tabL);top:0;padding:calc(var(--tabP) + var(--sat)) calc(var(--tabP) + 2px) var(--tabP);border-radius:0 0 12px 12px;background:var(--white);
+  box-shadow:0 4px 18px rgba(0,0,0,.35),0 0 18px rgba(23,189,224,.25);pointer-events:none;transform:translateY(-101%);transition:transform .7s var(--ease)}
+#schoolTab.in{transform:none}
+#schoolTab img{display:block;height:var(--tabH);width:auto}
+body.school .bulk.top{padding-left:calc(var(--tabL) + var(--tabH)*.82 + var(--tabP)*2 + 20px)}
+@media (max-width:760px){ body.school{--tabH:min(8vh,64px);--tabP:5px} body.school .bulk.top{padding-left:calc(var(--tabL) + var(--tabH)*.82 + 26px)} }
+@media (max-height:500px) and (min-aspect-ratio:9/10){ body.school{--tabH:46px;--tabP:5px}
+  body.school .bf-head{padding-left:max(0px,calc(var(--tabL) + var(--tabH)*.82 + 30px - 6.5vw))} }   /* the briefing panel reaches the corner here: its title steps aside */
+body.school .bulk.top .mono{white-space:nowrap}
+@media (max-width:360px){ body.school .bulk.top{gap:10px;padding-right:12px} body.school .bulk.top .mono{font-size:10px;letter-spacing:.06em} body.school .bulk.top .lamps{gap:6px} }
+@media (prefers-reduced-motion:reduce){ #schoolTab{transition:none} }
 
 /* ---------- closing screen: a dedicated end card, SKAI logo at the centre ---------- */
 #closing{position:fixed;inset:0;z-index:45;display:grid;place-items:center;overflow:hidden;opacity:0;

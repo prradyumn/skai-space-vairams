@@ -2164,6 +2164,12 @@ function buildHolo() {
   el.querySelectorAll('img').forEach(i => i.decode?.().catch(() => {}));
   holo = { el, q: s => el.querySelector(s), tl: null };
 }
+// the school's logo on a white tab in the top left corner: up from the loading screen to the end card, above everything
+function buildSchoolTab() {
+  const el = document.createElement('div'); el.id = 'schoolTab';
+  const im = new Image(...SCHOOL.size); im.alt = SCHOOL.name; im.onload = () => el.classList.add('in'); im.src = schoolUrl('logo');
+  el.append(im); document.body.append(el); document.body.classList.add('school');
+}
 // the end card for a school visit: SKAI | school, two matching portholes with a hairline between them
 function buildSchoolClosing() {
   const skai = $('.cl-mark'), row = document.createElement('div'); row.className = 'cl-duo';
@@ -3024,6 +3030,7 @@ async function buildWorld() {
   return true;
 }
 async function boot() {
+  if (SCHOOL) buildSchoolTab();
   Sound.preload();   // sound first: small files, needed from the first tap
   bootStep(.35, 'Loading star charts'); await nextFrame();
   $('#srValues').innerHTML = '<h2>SKAI Space</h2><p>2040. The jobs of tomorrow don’t have names yet. How do you prepare for a world no one can map?</p>' + CONFIG.values.map(v => `<p>${SKILLS[v.skill] ? SKILLS[v.skill].name + ': ' : ''}${v.line.join(' ')}</p>`).join('');
