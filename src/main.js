@@ -18,13 +18,13 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { FXAAShader } from 'three/examples/jsm/shaders/FXAAShader.js';
 import { gsap } from 'gsap';
 
-import { CONFIG, SKILLS, SKILL_GROUPS, SCHOOLS } from './config.js';
+import { CONFIG, SKILLS, SKILL_GROUPS, SCHOOLS, DEFAULT_SCHOOL } from './config.js';
 
 const KIOSK = location.hash === '#kiosk';
 // ?capture: fixed full quality for recording the promo video frame by frame (no adaptive resolution)
 const CAPTURE = new URLSearchParams(location.search).has('capture');
-// ?school=<key>: brands this visit for a partner school (SCHOOLS in config.js)
-const SCHOOL = (() => { const k = (new URLSearchParams(location.search).get('school') || '').toLowerCase(); return Object.prototype.hasOwnProperty.call(SCHOOLS, k) ? { key: k, ...SCHOOLS[k] } : null; })();
+// the partner school this visit is branded for: DEFAULT_SCHOOL, or ?school=<key> (SCHOOLS in config.js); ?school=none is unbranded
+const SCHOOL = (() => { const k = (new URLSearchParams(location.search).get('school') ?? DEFAULT_SCHOOL).toLowerCase(); return Object.prototype.hasOwnProperty.call(SCHOOLS, k) ? { key: k, ...SCHOOLS[k] } : null; })();
 const STATS = new URLSearchParams(location.search).has('stats');   // ?stats: resolution, tier and fps on screen
 let statsEl = null, statsN = 0, statsT = 0;
 function updateStats(raw) {

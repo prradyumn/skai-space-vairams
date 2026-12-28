@@ -29,6 +29,7 @@ export const SKILL_GROUPS = [
 // Partner schools. Open the site with ?school=<key> to brand that visit: hologram at launch, crest on the rocket, logo beside SKAI Space on the closing screen.
 // Without the parameter nothing changes. Files live in public/schools/<key>/: logo (full), base (logo without the birds), halo (pale outline), bird1…n.
 // size: logo pixels · birds: where each bird sits in the logo, % [left, top, width, height], top bird first (leave [] for a logo without moving parts)
+export const DEFAULT_SCHOOL = 'vairams';   // shown on the plain link; '' = unbranded
 export const SCHOOLS = {
   vairams: {
     name: 'Vairams Public School', size: [1140, 1397],
