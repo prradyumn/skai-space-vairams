@@ -337,10 +337,9 @@ body.closing #sound{opacity:0;pointer-events:none}
 
 /* ---------- school logo, top left on every screen (above everything, the loading screen included) ---------- */
 body.school{--tabH:78px;--tabP:9px;--tabL:calc(clamp(14px,2.4vw,34px) + var(--sal))}
-#schoolTab{position:fixed;z-index:310;left:var(--tabL);top:0;padding:calc(var(--tabP) + var(--sat)) calc(var(--tabP) + 2px) var(--tabP);border-radius:0 0 12px 12px;background:var(--white);
-  box-shadow:0 4px 18px rgba(0,0,0,.35),0 0 18px rgba(23,189,224,.25);pointer-events:none;transform:translateY(-101%);transition:transform .7s var(--ease)}
+#schoolTab{position:fixed;z-index:310;left:var(--tabL);top:0;padding:calc(var(--tabP) + var(--sat)) calc(var(--tabP) + 2px) var(--tabP) 0;pointer-events:none;transform:translateY(-101%);transition:transform .7s var(--ease)}
 #schoolTab.in{transform:none}
-#schoolTab img{display:block;height:var(--tabH);width:auto}
+#schoolTab img{display:block;height:var(--tabH);width:auto;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}   /* thin white edge: the dark blue lettering vanishes on the dark screens without it */
 body.school .bulk.top{padding-left:calc(var(--tabL) + var(--tabH)*.82 + var(--tabP)*2 + 20px)}
 @media (max-width:760px){ body.school{--tabH:min(8vh,64px);--tabP:5px} body.school .bulk.top{padding-left:calc(var(--tabL) + var(--tabH)*.82 + 26px)} }
 @media (max-height:500px) and (min-aspect-ratio:9/10){ body.school{--tabH:46px;--tabP:5px}
